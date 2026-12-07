@@ -16,8 +16,8 @@ jobs:
         arch:
           - aarch64
     steps:
-      - uses: actions/checkout@v3
-      - uses: julia-actions/setup-julia@v1
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
         with:
           version: ${{ matrix.version }}
           arch: ${{ matrix.arch }}
@@ -27,7 +27,7 @@ jobs:
       - name: Run benchmarks
         run: julia --project=benchmark benchmark/run_benchmarks.jl ${{ github.event.repository.name }}
       - name: Upload artifacts
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v7
         with:
           name: benchmarks
           path: |
